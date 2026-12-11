@@ -11,11 +11,17 @@ Choose the installer for your device from the [releases page](https://github.com
 
 An installed version with the updater enabled can check for newer versions. The update manifest lists each supported installer, its version, its size, and its SHA-256 checksum.
 
+## Source branches and releases
+
+- Merge normal code changes into `main` in the private TV, mobile, or desktop source repo. You can use a release branch there if you want to build from a specific version of the code.
+- Build from the tested commit on `main` or the source release branch. Merging to `main` and pushing a release branch currently have no automatic publish step.
+- Create the version tag in this public release repo and point it at this repo's `main`. Attach the signed APKs and `update.json` in GitHub Releases. This keeps app source in the private repos. The updater uses the release marked **Latest**.
+
 ## Publish an Android update
 
 1. Increase `versionCode` and `versionName` in the source repo. Build the release variants and sign each APK with the same certificate as the installed app.
 2. Test an in-place update from the previous version on a device or emulator. Scan the exact signed APKs before upload. Anyone can read the configured TMDB key from these public builds. Keep signing keys, keystores, cloud credentials, and local config files out of the release.
-3. Choose a new release tag, such as `android-v0.1.3`. Prepare `update.json` with an entry for each available variant. Use the exact signed file to get its size with `wc -c < filename.apk` and checksum with `shasum -a 256 filename.apk`. Use tag-specific URLs. Carry forward the entries for platforms that are staying on their current versions.
+3. Choose a new release tag, such as `android-v0.1.4`. Prepare `update.json` with an entry for each available variant. Use the exact signed file to get its size with `wc -c < filename.apk` and checksum with `shasum -a 256 filename.apk`. Use tag-specific URLs. Carry forward the entries for platforms that are staying on their current versions.
 4. Open the [new release form](https://github.com/AJtati/thatiflix-release/releases/new) and select the tag. Attach the signed APKs and `update.json` to the draft. Publish it as **Latest release**.
 5. Verify the public feed. On an app with a lower version code, open **Profile** and select **Check for updates**. Approve the installation when Android prompts. An older build that has no feed URL needs a one-time manual install of a build with the updater configured.
 
@@ -32,9 +38,9 @@ Use the APK's actual version name, including the variant suffix where present. R
 {
   "apps": {
     "googleTv": {
-      "versionCode": 4,
-      "versionName": "0.1.3",
-      "url": "https://github.com/AJtati/thatiflix-release/releases/download/android-v0.1.3/thatiflix-google-tv-0.1.3.apk",
+      "versionCode": 5,
+      "versionName": "0.1.4",
+      "url": "https://github.com/AJtati/thatiflix-release/releases/download/android-v0.1.4/thatiflix-google-tv-0.1.4.apk",
       "sha256": "<SHA-256 of the signed APK>",
       "sizeBytes": 0,
       "notes": "Improved title details."
@@ -43,4 +49,4 @@ Use the APK's actual version name, including the variant suffix where present. R
 }
 ```
 
-Apps check the [latest update manifest](https://github.com/AJtati/thatiflix-release/releases/latest/download/update.json). Keep any installer that the latest manifest still references. A source branch push alone does not publish an update.
+Apps check the [latest update manifest](https://github.com/AJtati/thatiflix-release/releases/latest/download/update.json). Keep any installer that the latest manifest still references.
