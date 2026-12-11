@@ -17,6 +17,18 @@ An installed version with the updater enabled can check for newer versions. The 
 - Build from the tested commit on `main` or the source release branch. Merging to `main` and pushing a release branch currently have no automatic publish step.
 - Create the version tag in this public release repo and point it at this repo's `main`. Attach the signed APKs and `update.json` in GitHub Releases. This keeps app source in the private repos. The updater uses the release marked **Latest**.
 
+## Publish with a local release script
+
+Run the command from the private app repository on the build Mac.
+
+| Source repo | Release command |
+| --- | --- |
+| TV | `./scripts/release-android.py 0.1.4` |
+| Mobile | `./scripts/release-android.py 0.1.4` |
+| Desktop on macOS | `./scripts/release-macos.py 1.0.43` |
+
+Add `--dry-run` to build and check the installers without publishing. For live releases, sign in once with `gh auth login` and follow the signing setup in each app's README. The command carries forward the other apps' entries in `update.json` and verifies the release before it goes live. The manual steps below are still available.
+
 ## Publish an Android update
 
 1. Increase `versionCode` and `versionName` in the source repo. Build the release variants and sign each APK with the same certificate as the installed app.
