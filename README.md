@@ -10,3 +10,37 @@ Choose the installer for your device from the [releases page](https://github.com
 - Desktop installers identify the operating system and processor in the file name.
 
 An installed version with the updater enabled can check for newer versions. The update manifest lists each supported installer, its version, its size, and its SHA-256 checksum.
+
+## Publish an Android update
+
+1. Increase `versionCode` and `versionName` in the source repo. Build the release variants and sign each APK with the same certificate as the installed app.
+2. Test an in-place update from the previous version on a device or emulator. Scan the exact signed APKs before upload. Anyone can read the configured TMDB key from these public builds. Keep signing keys, keystores, cloud credentials, and local config files out of the release.
+3. Choose a new release tag, such as `android-v0.1.3`. Prepare `update.json` with an entry for each available variant. Use the exact signed file to get its size with `wc -c < filename.apk` and checksum with `shasum -a 256 filename.apk`. Use tag-specific URLs. Carry forward the entries for platforms that are staying on their current versions.
+4. Open the [new release form](https://github.com/AJtati/thatiflix-release/releases/new) and select the tag. Attach the signed APKs and `update.json` to the draft. Publish it as **Latest release**.
+5. Verify the public feed. On an app with a lower version code, open **Profile** and select **Check for updates**. Approve the installation when Android prompts. An older build that has no feed URL needs a one-time manual install of a build with the updater configured.
+
+| Manifest key | APK variant |
+| --- | --- |
+| `googleTv` | Google TV and Android TV |
+| `fireTv` | Amazon Fire TV |
+| `mobile` | Android phone |
+| `tablet` | Android tablet |
+
+Use the APK's actual version name, including the variant suffix where present. Replace the checksum and byte count below with the values from the signed APK.
+
+```json
+{
+  "apps": {
+    "googleTv": {
+      "versionCode": 4,
+      "versionName": "0.1.3",
+      "url": "https://github.com/AJtati/thatiflix-release/releases/download/android-v0.1.3/thatiflix-google-tv-0.1.3.apk",
+      "sha256": "<SHA-256 of the signed APK>",
+      "sizeBytes": 0,
+      "notes": "Improved title details."
+    }
+  }
+}
+```
+
+Apps check the [latest update manifest](https://github.com/AJtati/thatiflix-release/releases/latest/download/update.json). Keep any installer that the latest manifest still references. A source branch push alone does not publish an update.
