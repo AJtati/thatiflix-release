@@ -2,6 +2,18 @@
 
 This repository hosts Thatiflix installers and in-app updates.
 
+## Latest downloads
+
+| Platform | Version | Installer | Release details |
+| --- | ---: | --- | --- |
+| Mac (Apple Silicon) | 1.0.64 | [Download DMG](https://github.com/AJtati/thatiflix-release/releases/download/macos-arm64-v1.0.64/Thatiflix-1.0.64-arm64.dmg) | [Release](https://github.com/AJtati/thatiflix-release/releases/tag/macos-arm64-v1.0.64) |
+| Google TV and Android TV | 0.1.24 | [Download APK](https://github.com/AJtati/thatiflix-release/releases/download/android-tv-v0.1.24/thatiflix-google-tv-0.1.24.apk) | [Release](https://github.com/AJtati/thatiflix-release/releases/tag/android-tv-v0.1.24) |
+| Amazon Fire TV | 0.1.24 | [Download APK](https://github.com/AJtati/thatiflix-release/releases/download/android-tv-v0.1.24/thatiflix-fire-tv-0.1.24.apk) | [Release](https://github.com/AJtati/thatiflix-release/releases/tag/android-tv-v0.1.24) |
+| Android phone | 0.1.13 | [Download APK](https://github.com/AJtati/thatiflix-release/releases/download/android-mobile-v0.1.13/thatiflix-mobile-0.1.13.apk) | [Release](https://github.com/AJtati/thatiflix-release/releases/tag/android-mobile-v0.1.13) |
+| Android tablet | 0.1.13 | [Download APK](https://github.com/AJtati/thatiflix-release/releases/download/android-mobile-v0.1.13/thatiflix-tablet-0.1.13.apk) | [Release](https://github.com/AJtati/thatiflix-release/releases/tag/android-mobile-v0.1.13) |
+
+[Browse Mac releases](https://github.com/AJtati/thatiflix-release/releases?q=macos-arm64) · [Browse TV releases](https://github.com/AJtati/thatiflix-release/releases?q=android-tv) · [Browse phone and tablet releases](https://github.com/AJtati/thatiflix-release/releases?q=android-mobile)
+
 Choose the installer for your device from the [releases page](https://github.com/AJtati/thatiflix-release/releases).
 
 - Google TV and Android TV use the Google TV APK.
